@@ -86,8 +86,7 @@ void ComparisonDialog::load(const QList<int>& ids) {
             it->setBackground(QColor(220, 245, 225));
         }
     }
-    t->resizeColumnsToContents();
-    t->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Stretch);
+    t->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
     t->setSortingEnabled(true);
     ui->infoLabel->setText(QString("Сравнивается вариантов: %1. Строка с минимальной фактической площадью выделена.")
                                .arg(t->rowCount()));

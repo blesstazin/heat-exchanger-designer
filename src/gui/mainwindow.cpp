@@ -521,6 +521,9 @@ void MainWindow::reloadReferenceCombos() {
         w->fouling->setCurrentIndex(j >= 0 ? j : 0);
         w->fouling->blockSignals(false);
         onFoulingChanged(*w);
+        // поля свойств редактируются только в режиме «Вручную»
+        const bool manual = w->fluid->currentText() == kManual;
+        for (QDoubleSpinBox* sb : {w->rho, w->cp, w->lambda, w->mu}) sb->setEnabled(manual);
         refreshPropsDisplay(*w);
     }
     const QString curM = materialCombo_->currentText();
@@ -883,7 +886,9 @@ void MainWindow::fillResultsTable() {
         else if (!r.feasible)
             for (int c = 0; c < headers.size(); ++c) resultsTable_->item(row, c)->setForeground(QColor(150, 60, 60));
     }
-    resultsTable_->resizeColumnsToContents();
+    // ширина колонок — по содержимому (пересчитывается и когда вкладка станет видимой)
+    resultsTable_->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
+    resultsTable_->horizontalHeader()->setStretchLastSection(true);
     resultsTable_->setSortingEnabled(true);
 }
 
@@ -988,7 +993,8 @@ void MainWindow::refreshHistory() {
                            "Ходы", "L, м", "D, мм", "A, м²", "Запас A, %", "Запас ΔPт, %", "Запас ΔPм, %",
                            "Итер.", "Потоков", "Время, с"};
     for (int i = 0; i < h.size(); ++i) historyModel_->setHeaderData(i, Qt::Horizontal, h[i]);
-    historyView_->resizeColumnsToContents();
+    historyView_->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
+    historyView_->horizontalHeader()->setStretchLastSection(true);
 }
 
 QList<int> MainWindow::selectedHistoryIds() const {
