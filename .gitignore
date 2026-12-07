@@ -1,0 +1,12 @@
+build/
+build-*/
+cmake-build-*/
+*.user
+*.user.*
+CMakeLists.txt.user*
+.vs/
+.vscode/
+.idea/
+*.db
+__pycache__/
+.DS_Store
