@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>db/schema.sql</file>
+        <file>db/seed.sql</file>
+    </qresource>
+</RCC>
